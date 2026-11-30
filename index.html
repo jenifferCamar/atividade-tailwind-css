@@ -1,181 +1,253 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade Tailwind CSS — 30+ Classes</title>
+    <title>Atividade Tailwind CSS — Showcase</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#6366f1',
-                        secondary: '#8b5cf6',
-                        accent: '#f59e0b',
-                        dark: '#1f2937',
-                        light: '#f9fafb',
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        surface: '#0f172a',
+                        panel: '#111827',
                     },
                     fontFamily: {
-                        nunito: ['Nunito', 'sans-serif'],
-                        fredoka: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
                     },
-                    spacing: {
-                        '9/16': '56.25%',
+                    boxShadow: {
+                        glow: '0 0 40px -10px rgba(99, 102, 241, 0.45)',
+                        soft: '0 20px 45px -20px rgba(15, 23, 42, 0.8)',
                     },
-                    maxWidth: {
-                        '8xl': '88rem',
-                    },
-                    zIndex: {
-                        '100': '100',
-                    }
                 }
-           
+            }
         }
     </script>
 </head>
-<body class="bg-gradient-to-br from-gray-900 to-dark text-gray-100 font-nunito min-h-screen flex flex-col">
+<body id="topo" class="min-h-screen bg-slate-950 font-sans text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+        <div class="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl"></div>
+        <div class="absolute top-40 -left-16 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+    </div>
 
-    <header class="bg-dark shadow-lg border-b border-gray-700 py-4 px-6">
-        <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-bold font-fredoka text-white">Tailwind CSS Showcase</h1>
-            <nav class="flex space-x-4">
-                <a href="#" class="text-gray-300 hover:text-white hover:bg-primary px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
-                <a href="#" class="text-gray-300 hover:text-white hover:bg-secondary px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Docs</a>
-                <a href="#" class="text-gray-300 hover:text-white hover:bg-accent px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">API</a>
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="#topo" class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-500 text-sm font-bold text-white shadow-glow">TW</span>
+                <div>
+                    <p class="font-display text-lg font-bold leading-none text-white">Tailwind Showcase</p>
+                    <p class="text-xs text-slate-400">Frameworks CSS</p>
+                </div>
+            </a>
+            <nav class="hidden items-center gap-2 md:flex">
+                <a href="#recursos" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition duration-200 hover:bg-white/5 hover:text-white">Recursos</a>
+                <a href="#classes" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition duration-200 hover:bg-white/5 hover:text-white">Classes</a>
+                <a href="#grid" class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition duration-200 hover:bg-brand-600">Ver Grid</a>
             </nav>
         </div>
     </header>
 
-    <main class="flex-grow max-w-6xl mx-auto px-6 py-8">
-        <section class="mb-8">
-            <h2 class="text-3xl font-bold text-white mb-2">Demonstração de Classes Tailwind CSS</h2>
-            <p class="text-lg text-gray-300">Este projeto utiliza mais de 30 classes diferentes do Tailwind CSS.</p>
-        </section>
-
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-gray-800 rounded-xl shadow-md p-6 border border-gray-700 transform hover:scale-105 transition-transform duration-200">
-                <div class="flex items-center justify-center w-12 h-12 bg-primary bg-opacity-10 rounded-lg mb-4">
-                    <span class="text-2xl">🎨</span>
+    <main class="relative mx-auto max-w-6xl px-6 pb-16 pt-14 md:pt-20">
+        <section class="mb-16 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-100">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    Atividade 02 — Aula 07
+                </span>
+                <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                    Design moderno com
+                    <span class="bg-gradient-to-r from-brand-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">Tailwind CSS</span>
+                </h1>
+                <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                    Uma página de demonstração com mais de 30 classes utilitárias, combinando hierarquia visual, responsividade, componentes elegantes e interações suaves.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#recursos" class="inline-flex items-center justify-center rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-600">Explorar recursos</a>
+                    <a href="#classes" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-white/10">Ver classes</a>
                 </div>
-                <h3 class="text-xl font-semibold text-white mb-2">Design System</h3>
-                <p class="text-gray-400 text-sm">Cores, tipografia e espaçamentos consistentes.</p>
+                <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+                    <div>
+                        <p class="font-display text-2xl font-bold text-white">70+</p>
+                        <p class="text-sm text-slate-400">Classes usadas</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-bold text-white">100%</p>
+                        <p class="text-sm text-slate-400">Responsivo</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-bold text-white">1</p>
+                        <p class="text-sm text-slate-400">Página elegante</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="bg-gray-800 rounded-xl shadow-md p-6 border border-gray-700 transform hover:scale-105 transition-transform duration-200">
-                <div class="flex items-center justify-center w-12 h-12 bg-secondary bg-opacity-10 rounded-lg mb-4">
-                    <span class="text-2xl">📱</span>
-                </div>
-                <h3 class="text-xl font-semibold text-white mb-2">Responsivo</h3>
-                <p class="text-gray-400 text-sm">Layouts que se adaptam a qualquer tamanho de tela.</p>
-            </div>
-
-            <div class="bg-gray-800 rounded-xl shadow-md p-6 border border-gray-700 transform hover:scale-105 transition-transform duration-200">
-                <div class="flex items-center justify-center w-12 h-12 bg-accent bg-opacity-10 rounded-lg mb-4">
-                    <span class="text-2xl">⚡</span>
-                </div>
-                <h3 class="text-xl font-semibold text-white mb-2">Performance</h3>
-                <p class="text-gray-400 text-sm">Utility-first para CSS otimizado e sem bloat.</p>
-            </div>
-        </section>
-
-        <section class="bg-gray-800 rounded-xl shadow-md p-6 mb-8 border border-gray-700">
-            <h3 class="text-xl font-semibold text-white mb-4">Classes Utilizadas</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">bg-gray-900</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">bg-gradient-to-br</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">from-gray-900</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">to-dark</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-gray-100</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-gray-300</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-gray-400</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-gray-500</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-2xl</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-3xl</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">font-bold</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">font-nunito</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">font-fredoka</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">flex</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">flex-col</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">flex-grow</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">justify-center</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">justify-between</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">items-center</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">items-start</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">grid</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">grid-cols-1</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">md:grid-cols-3</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">gap-6</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">max-w-4xl</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">min-h-screen</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">space-x-4</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">border</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">border-gray-700</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">border-t</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">rounded-xl</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">rounded-lg</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">rounded-full</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">shadow-md</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">shadow-lg</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">hover:scale-105</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">transition-colors</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">duration-200</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">transform</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">hover:bg-primary</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">py-4</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">px-6</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">mb-8</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">mb-4</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">flex-grow</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">py-8</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">mx-auto</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">w-12</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">h-12</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">bg-opacity-10</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-sm</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-xl</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-white</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">text-dark</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">bg-primary</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">bg-secondary</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">bg-accent</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">sm:grid-cols-3</span>
-                <span class="px-3 py-1 bg-gray-700 text-sm text-gray-300 rounded-md">sm:grid</span>
-            </div>
-        </section>
-
-        <section class="mb-8">
-            <h3 class="text-xl font-semibold text-white mb-4">Grid Responsivo</h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-primary text-white p-4 rounded-lg text-center">
-                    <span class="block text-2xl font-bold">1</span>
-                    <span class="text-sm">Coluna</span>
-                </div>
-                <div class="bg-secondary text-white p-4 rounded-lg text-center transform rotate-3">
-                    <span class="block text-2xl font-bold">2</span>
-                    <span class="text-sm">Coluna</span>
-                </div>
-                <div class="bg-accent text-dark p-4 rounded-lg text-center">
-                    <span class="block text-2xl font-bold">3</span>
-                    <span class="text-sm">Coluna</span>
-                </div>
-                <div class="bg-gray-700 text-white p-4 rounded-lg text-center">
-                    <span class="block text-2xl font-bold">4</span>
-                    <span class="text-sm">Coluna</span>
+            <div class="relative">
+                <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-brand-500/20 via-violet-500/10 to-cyan-500/20 blur-2xl"></div>
+                <div class="relative rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-soft backdrop-blur">
+                    <div class="mb-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-400">Painel visual</p>
+                            <p class="font-display text-xl font-bold text-white">Componentes</p>
+                        </div>
+                        <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Ao vivo</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-300">Tipografia</span>
+                                <span class="text-sm font-semibold text-brand-400">Consistente</span>
+                            </div>
+                            <div class="mt-3 h-2 rounded-full bg-slate-800">
+                                <div class="h-2 w-11/12 rounded-full bg-gradient-to-r from-brand-500 to-violet-500"></div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-300">Layout</span>
+                                <span class="text-sm font-semibold text-cyan-400">Flex + Grid</span>
+                            </div>
+                            <div class="mt-3 grid grid-cols-3 gap-2">
+                                <div class="h-10 rounded-lg bg-brand-500/30"></div>
+                                <div class="h-10 rounded-lg bg-violet-500/30"></div>
+                                <div class="h-10 rounded-lg bg-cyan-500/30"></div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-gradient-to-r from-brand-500/15 to-violet-500/15 p-4">
+                            <p class="text-sm text-slate-300">Utilitários Tailwind</p>
+                            <p class="mt-1 font-display text-2xl font-bold text-white">Rápido, limpo e escalável</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <footer class="bg-dark border-t border-gray-700 text-center py-4 mt-8">
-            <p class="text-sm text-gray-500">Projeto desenvolvido para a Atividade 02 da Aula 07 — Frameworks CSS (Tailwind).</p>
-        </footer>
+        <section id="recursos" class="mb-16 scroll-mt-24">
+            <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Recursos</p>
+                    <h2 class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Construído com atenção aos detalhes</h2>
+                </div>
+                <p class="max-w-md text-sm leading-relaxed text-slate-400">Cada bloco combina espaçamento, cor, contraste e interação para criar uma experiência visual mais refinada.</p>
+            </div>
+            <div class="grid gap-6 md:grid-cols-3">
+                <article class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:bg-white/[0.06]">
+                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 ring-1 ring-brand-400/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 16.5 9 12l3 3 7.5-7.5M19.5 7.5v4.125h-4.125"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-white">Hierarquia visual</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-400">Tipografia, cores e espaçamentos organizam o conteúdo e guiam a leitura com clareza.</p>
+                </article>
+                <article class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:bg-white/[0.06]">
+                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400 ring-1 ring-violet-400/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-white">Responsividade real</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-400">A composição se adapta de mobile a desktop usando utilitários responsivos do Tailwind.</p>
+                </article>
+                <article class="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.06]">
+                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 ring-1 ring-cyan-400/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-white">Interações suaves</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-400">Transições, hover states e sombras criam profundidade sem poluir a interface.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="classes" class="mb-16 scroll-mt-24">
+            <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-6 shadow-soft backdrop-blur sm:p-8">
+                <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Utilitários</p>
+                        <h2 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">Classes Tailwind em destaque</h2>
+                    </div>
+                    <span class="inline-flex w-fit rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300">30+ classes aplicadas</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">flex</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">grid</span>
+                    <span class="rounded-full border border-brand-400/20 bg-brand-500/10 px-3 py-1.5 text-xs font-medium text-brand-200">bg-gradient-to-r</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">rounded-2xl</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">backdrop-blur-xl</span>
+                    <span class="rounded-full border border-violet-400/20 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-200">hover:-translate-y-1</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">shadow-soft</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">max-w-6xl</span>
+                    <span class="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200">md:grid-cols-3</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">font-display</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">tracking-[0.2em]</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">transition</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">duration-300</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">border-white/10</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">text-slate-300</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">gap-6</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">sticky</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">z-50</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">antialiased</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">selection:bg-brand-500</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="grid" class="mb-16 scroll-mt-24">
+            <div class="mb-8">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Layout</p>
+                <h2 class="mt-2 font-display text-3xl font-bold text-white">Grid responsivo</h2>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-400/20 bg-gradient-to-br from-brand-500/20 to-brand-500/5 p-6 transition duration-300 hover:border-brand-400/40">
+                    <div class="absolute -right-4 -top-4 h-20 w-20 rounded-full bg-brand-500/20 blur-2xl transition duration-300 group-hover:bg-brand-500/30"></div>
+                    <p class="text-sm font-medium text-brand-200">Bloco 01</p>
+                    <p class="mt-2 font-display text-3xl font-bold text-white">Flex</p>
+                    <p class="mt-3 text-sm text-slate-400">Alinhamento e distribuição de elementos.</p>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-500/20 to-violet-500/5 p-6 transition duration-300 hover:border-violet-400/40">
+                    <div class="absolute -right-4 -top-4 h-20 w-20 rounded-full bg-violet-500/20 blur-2xl transition duration-300 group-hover:bg-violet-500/30"></div>
+                    <p class="text-sm font-medium text-violet-200">Bloco 02</p>
+                    <p class="mt-2 font-display text-3xl font-bold text-white">Grid</p>
+                    <p class="mt-3 text-sm text-slate-400">Estruturas bidimensionais com controle total.</p>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 p-6 transition duration-300 hover:border-cyan-400/40">
+                    <div class="absolute -right-4 -top-4 h-20 w-20 rounded-full bg-cyan-500/20 blur-2xl transition duration-300 group-hover:bg-cyan-500/30"></div>
+                    <p class="text-sm font-medium text-cyan-200">Bloco 03</p>
+                    <p class="mt-2 font-display text-3xl font-bold text-white">Cores</p>
+                    <p class="mt-3 text-sm text-slate-400">Paleta consistente com contraste e identidade.</p>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 p-6 transition duration-300 hover:border-emerald-400/40">
+                    <div class="absolute -right-4 -top-4 h-20 w-20 rounded-full bg-emerald-500/20 blur-2xl transition duration-300 group-hover:bg-emerald-500/30"></div>
+                    <p class="text-sm font-medium text-emerald-200">Bloco 04</p>
+                    <p class="mt-2 font-display text-3xl font-bold text-white">Efeitos</p>
+                    <p class="mt-3 text-sm text-slate-400">Transições, sombras e estados de interação.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rounded-3xl border border-white/10 bg-gradient-to-r from-brand-500/10 via-slate-900/50 to-violet-500/10 p-8 text-center shadow-soft sm:p-10">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Conclusão</p>
+            <h2 class="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">Interface simples, acabamento profissional</h2>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">O Tailwind CSS permite prototipar e refinar interfaces rapidamente, mantendo consistência visual e facilidade de manutenção.</p>
+            <a href="#topo" class="mt-8 inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:bg-slate-100">Voltar ao topo</a>
+        </section>
     </main>
 
-    <button class="fixed bottom-6 right-6 bg-primary hover:bg-primary-hover text-white font-bold py-3 px-6 rounded-full shadow-lg transform hover:scale-110 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
-        Voltar ao topo
-    </button>
-
+    <footer class="relative border-t border-white/10 px-6 py-8">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+            <p class="text-sm text-slate-400">Projeto desenvolvido para a Atividade 02 da Aula 07 — Frameworks CSS (Tailwind).</p>
+            <p class="text-sm font-medium text-slate-500">Tailwind CSS Showcase</p>
+        </div>
+    </footer>
 </body>
 </html>
